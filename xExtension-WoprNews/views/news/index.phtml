@@ -1,0 +1,80 @@
+<?php
+declare(strict_types=1);
+/** @var Minz_View $this */
+include __DIR__ . '/_head.phtml';
+$n = FreshExtension_news_Controller::$data;
+$h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES);
+$ago = static function (int $t): string {
+	$m = max(0, intdiv(time() - $t, 60));
+	return match (true) {
+		$m < 60 => "vor $m Min.",
+		$m < 60 * 24 => 'vor ' . intdiv($m, 60) . ' Std.',
+		$m < 60 * 48 => 'gestern',
+		default => date('d.m.Y', $t),
+	};
+};
+$meta = static fn(array $a): string => '<p class="meta"><span>' . $h($a['source']) . '</span> <time datetime="' . date('c', $a['date']) . '">' . $ago($a['date']) . '</time></p>';
+$link = static fn(array $a): string => '<a href="' . $h($a['link']) . '" data-id="' . $h($a['id']) . '" target="_blank" rel="noopener noreferrer"' . ($a['read'] ? ' class="read"' : '') . '>' . $h($a['title']) . '</a>';
+$img = static fn(string $src, bool $lazy = true): string => $src === '' ? '' : '<img src="' . $src . '" alt=""' . ($lazy ? ' loading="lazy"' : '') . ' decoding="async">';
+// Bild als Link zum Artikel. Für Tastatur und Vorleser ausgeblendet, dort genügt die Überschrift mit demselben Ziel.
+$picLink = static fn(array $a, string $class, string $inner): string => '<a class="' . $class . '" href="' . $h($a['link']) . '" data-id="' . $h($a['id']) . '" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">' . $inner . '</a>';
+$days = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+
+if ($n['top']) {
+	$name = $n['current'] ? $n['cats'][$n['current']]['name'] : 'Topthemen'; ?>
+<section class="top" aria-labelledby="top">
+	<h2 id="top"><?= $h($name) ?>
+	</h2>
+	<div class="topics">
+	<?php foreach ($n['top'] as $i => $topic) {
+		$picture = current(array_filter(array_column($topic, 'image'))) ?: $topic[0]['preview']; ?>
+		<article>
+			<?= $picLink($topic[0], 'pic', '<span>' . $h($topic[0]['source']) . '</span>' . $img($picture, lazy: $i > 5)) ?>
+			<h3><?= $link($topic[0]) ?></h3>
+			<?= $meta($topic[0]) ?>
+			<?php if ($topic[0]['text'] !== '') { ?><p class="text"><?= $h($topic[0]['text']) ?></p><?php }
+			if (count($topic) > 1) { ?><ul>
+			<?php foreach (array_slice($topic, 1, 3) as $a) { ?><li><b><?= $h($a['source']) ?></b> <?= $link($a) ?></li><?php } ?>
+			</ul><?php } ?>
+		</article>
+	<?php } ?>
+	</div>
+	<?php if (($n['next'] ?? '') !== '') { ?><p class="next"><a href="<?= $n['next'] ?>">Ältere Meldungen</a></p><?php } elseif ($n['current']) { ?><p class="next">Das war alles.</p><?php } ?>
+</section>
+<?php }
+$events = static function () use ($n, $h, $days): void {
+	if (!$n['events']) { return; } ?>
+<section class="events" aria-labelledby="events">
+	<h2 id="events">Termine</h2>
+	<ol>
+	<?php foreach ($n['events'] as $a) { ?>
+		<li><time datetime="<?= date('c', $a['when']) ?>"><b><?= $days[(int)date('w', $a['when'])] ?> <?= date('d.m.', $a['when']) ?></b> <?= $h($a['time']) ?></time>
+		<a href="<?= $h($a['link']) ?>" target="_blank" rel="noopener noreferrer"><?= $h($a['title']) ?></a></li>
+	<?php } ?>
+	</ol>
+</section>
+<?php };
+if ($n['current']) { $events(); }
+$first = true;
+foreach ($n['sections'] as $id => $articles) {
+	$name = $n['cats'][$id]['name'];
+	if (!$articles) { continue; } ?>
+<section aria-labelledby="s<?= $id ?>">
+	<h2 id="s<?= $id ?>"><a href="<?= _url('news', 'index', 'cat', $id) ?>"><?= $h($name) ?></a>
+	</h2>
+	<div class="list">
+	<?php foreach ($articles as $a) { ?>
+		<article><div><h3><?= $link($a) ?></h3><?= $meta($a) ?><p class="text"><?= $h($a['text']) ?></p></div><?= ($a['image'] ?: $a['preview']) === '' ? '' : $picLink($a, 'thumb', $img($a['image'] ?: $a['preview'])) ?></article>
+	<?php } ?>
+	</div>
+</section>
+<?php	if ($first && !$n['current']) { $events(); }
+	$first = false;
+} 
+if (!$n['top'] && !array_filter($n['sections']) && !$n['events']) { ?><section class="manage"><h2>Noch keine Meldungen</h2>
+<p>Neue Quellen werden alle 20 Minuten automatisch abgeholt.</p>
+	<?php if ($n['user'] !== '') { ?><form method="post" action="<?= _url('news', 'refresh') ?>"><input type="hidden" name="_csrf" value="<?= $h($n['csrf']) ?>"><button>Jetzt abholen</button></form><?php } ?>
+</section><?php } ?>
+</main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+	"Lokal": {
+		"hessenschau": "https://www.hessenschau.de/index.rss",
+		"MDR Sachsen": "https://www.mdr.de/nachrichten/sachsen/index-rss.xml",
+		"News38 (Braunschweig, Region)": "https://www.news38.de/feed"
+	},
+	"Deutschland": {
+		"Spiegel": "https://www.spiegel.de/schlagzeilen/index.rss",
+		"Süddeutsche Zeitung": "https://rss.sueddeutsche.de/rss/Alles",
+		"FAZ": "https://www.faz.net/rss/aktuell",
+		"taz": "https://taz.de/!p4608;rss/",
+		"n-tv": "https://www.n-tv.de/rss",
+		"Correctiv": "https://correctiv.org/feed/"
+	},
+	"Welt": {
+		"Al Jazeera": "https://www.aljazeera.com/xml/rss/all.xml",
+		"NPR World": "https://feeds.npr.org/1004/rss.xml"
+	},
+	"Technik": {
+		"Golem": "https://www.golem.de/rss.php?feed=ATOM1.0",
+		"Hacker News": "https://hnrss.org/frontpage",
+		"Ars Technica": "https://feeds.arstechnica.com/arstechnica/index",
+		"Phoronix": "https://www.phoronix.com/rss.php"
+	},
+	"Wissen": {
+		"MDR Wissen": "https://www.mdr.de/wissen/index-rss.xml"
+	},
+	"Sport": {
+		"Sportschau": "https://www.sportschau.de/index~rss2.xml"
+	},
+	"Hacker & Security": {
+		"heise security": "https://www.heise.de/security/feed.xml",
+		"Schneier on Security": "https://www.schneier.com/feed/atom/",
+		"Troy Hunt": "https://www.troyhunt.com/rss/",
+		"The Record": "https://therecord.media/feed",
+		"EFF": "https://www.eff.org/rss/updates.xml",
+		"Google Project Zero": "https://googleprojectzero.blogspot.com/feeds/posts/default",
+		"Lobsters": "https://lobste.rs/rss",
+		"Logbuch:Netzpolitik (Podcast)": "https://logbuch-netzpolitik.de/feed/mp3",
+		"Dark Reading": "https://www.darkreading.com/rss.xml",
+		"CyberScoop": "https://www.cyberscoop.com/feed/",
+		"Hacker News (nur Überschriften, Englisch)": "https://news.ycombinator.com/rss"
+	}
+}

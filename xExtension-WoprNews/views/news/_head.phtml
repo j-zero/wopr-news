@@ -1,0 +1,36 @@
+<?php
+declare(strict_types=1);
+/** @var Minz_View $this */
+$n = FreshExtension_news_Controller::$data;
+$h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES);
+?><!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="no-referrer">
+<title>WOPR News</title>
+<link rel="stylesheet" href="<?= $n['css'] ?>">
+<script src="<?= $n['theme'] ?>"></script>
+<script src="<?= $n['js'] ?>" defer></script>
+</head>
+<body data-read="<?= $n['user'] !== '' ? _url('news', 'read') : '' ?>" data-csrf="<?= $h($n['csrf']) ?>">
+<header>
+	<a class="brand" href="<?= _url('news', 'index') ?>">WOPR News</a>
+	<nav aria-label="Rubriken">
+	<?php foreach ($n['cats'] as $id => $c) { if (!$c['feeds']) { continue; } ?>
+		<a href="<?= _url('news', 'index', 'cat', $id) ?>"<?= ($n['current'] ?? 0) === $id ? ' aria-current="page"' : '' ?>><?= $h($c['name']) ?></a>
+	<?php } ?>
+	</nav>
+	<div class="account">
+		<button id="theme" type="button" title="Hell/Dunkel umschalten" aria-label="Hell/Dunkel umschalten"></button>
+	<?php if ($n['user'] !== '') { ?>
+		<a href="<?= _url('news', 'feeds') ?>">Meine Quellen</a>
+		<a href="<?= _url('auth', 'logout') ?>" title="Angemeldet als <?= $h($n['user']) ?>">Abmelden</a>
+	<?php } else { ?>
+		<a href="<?= _url('news', 'feeds') ?>">Anmelden</a>
+	<?php } ?>
+	</div>
+</header>
+<main>

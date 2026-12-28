@@ -1,0 +1,5 @@
+.env
+/data/
+/local/
+/compose.override.yml
+/xExtension-WoprNews/local.php

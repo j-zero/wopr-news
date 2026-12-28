@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Startauswahl, die jeder neue Benutzer bekommt und danach frei ändern kann. -->
+<opml version="2.0">
+	<head><title>WOPR News</title></head>
+	<body>
+		<!-- Beispiel Berlin: hier die eigene Gegend eintragen -->
+		<outline text="Lokal">
+			<outline type="rss" text="rbb24" xmlUrl="https://www.rbb24.de/aktuell/index.xml/feed=rss.xml" htmlUrl="https://www.rbb24.de/"/>
+			<outline type="rss" text="Tagesspiegel Berlin" xmlUrl="https://www.tagesspiegel.de/contentexport/feed/berlin" htmlUrl="https://www.tagesspiegel.de/berlin/"/>
+			<outline type="rss" text="Bundespolizei Berlin" xmlUrl="https://www.presseportal.de/rss/dienststelle_70238.rss2" htmlUrl="https://www.presseportal.de/nr/70238"/>
+		</outline>
+		<outline text="Deutschland">
+			<outline type="rss" text="Tagesschau" xmlUrl="https://www.tagesschau.de/index~rss2.xml" htmlUrl="https://www.tagesschau.de/"/>
+			<outline type="rss" text="Deutschlandfunk" xmlUrl="https://www.deutschlandfunk.de/nachrichten-100.rss" htmlUrl="https://www.deutschlandfunk.de/"/>
+			<outline type="rss" text="ZEIT" xmlUrl="https://newsfeed.zeit.de/index" htmlUrl="https://www.zeit.de/"/>
+			<outline type="rss" text="n-tv" xmlUrl="https://www.n-tv.de/rss" htmlUrl="https://www.n-tv.de/"/>
+		</outline>
+		<outline text="Welt">
+			<outline type="rss" text="Deutsche Welle" xmlUrl="https://rss.dw.com/xml/rss-de-all" htmlUrl="https://www.dw.com/de/"/>
+			<outline type="rss" text="BBC World" xmlUrl="https://feeds.bbci.co.uk/news/world/rss.xml" htmlUrl="https://www.bbc.com/news/world"/>
+			<outline type="rss" text="Guardian World" xmlUrl="https://www.theguardian.com/world/rss" htmlUrl="https://www.theguardian.com/world"/>
+		</outline>
+		<outline text="Technik">
+			<outline type="rss" text="heise online" xmlUrl="https://www.heise.de/rss/heise-atom.xml" htmlUrl="https://www.heise.de/"/>
+			<outline type="rss" text="netzpolitik.org" xmlUrl="https://netzpolitik.org/feed/" htmlUrl="https://netzpolitik.org/"/>
+			<outline type="rss" text="LWN" xmlUrl="https://lwn.net/headlines/rss" htmlUrl="https://lwn.net/"/>
+			<outline type="rss" text="Planet KDE" xmlUrl="https://planet.kde.org/atom.xml" htmlUrl="https://planet.kde.org/"/>
+		</outline>
+		<outline text="Hacker &amp; Security">
+			<outline type="rss" text="Tarnkappe.info" xmlUrl="https://tarnkappe.info/feed" htmlUrl="https://tarnkappe.info/"/>
+			<outline type="rss" text="Chaos Computer Club" xmlUrl="https://www.ccc.de/de/rss/updates.xml" htmlUrl="https://www.ccc.de/"/>
+			<outline type="rss" text="Kuketz-Blog" xmlUrl="https://www.kuketz-blog.de/feed/" htmlUrl="https://www.kuketz-blog.de/"/>
+			<outline type="rss" text="BornCity" xmlUrl="https://borncity.com/blog/feed/" htmlUrl="https://www.borncity.com/blog/"/>
+			<outline type="rss" text="TorrentFreak" xmlUrl="https://torrentfreak.com/feed/" htmlUrl="https://torrentfreak.com/"/>
+			<outline type="rss" text="BleepingComputer" xmlUrl="https://www.bleepingcomputer.com/feed/" htmlUrl="https://www.bleepingcomputer.com/"/>
+			<outline type="rss" text="The Hacker News" xmlUrl="https://feeds.feedburner.com/TheHackersNews" htmlUrl="https://thehackernews.com/"/>
+			<outline type="rss" text="2600" xmlUrl="https://www.2600.com/rss.xml" htmlUrl="https://www.2600.com/"/>
+			<outline type="rss" text="Krebs on Security" xmlUrl="https://krebsonsecurity.com/feed/" htmlUrl="https://krebsonsecurity.com/"/>
+			<outline type="rss" text="404 Media" xmlUrl="https://www.404media.co/rss/" htmlUrl="https://www.404media.co/"/>
+		</outline>
+		<outline text="Basteln &amp; Hardware">
+			<outline type="rss" text="Hackaday" xmlUrl="https://hackaday.com/blog/feed/" htmlUrl="https://hackaday.com/"/>
+			<outline type="rss" text="heise Make" xmlUrl="https://www.heise.de/make/feed.xml" htmlUrl="https://www.heise.de/make/"/>
+			<outline type="rss" text="Make:" xmlUrl="https://makezine.com/feed/" htmlUrl="https://makezine.com/"/>
+			<outline type="rss" text="Hackster" xmlUrl="https://www.hackster.io/news.atom" htmlUrl="https://www.hackster.io/"/>
+			<outline type="rss" text="Adafruit" xmlUrl="https://blog.adafruit.com/feed/" htmlUrl="https://blog.adafruit.com/"/>
+			<outline type="rss" text="CNX Software" xmlUrl="https://www.cnx-software.com/feed/" htmlUrl="https://www.cnx-software.com/"/>
+			<outline type="rss" text="Raspberry Pi" xmlUrl="https://www.raspberrypi.com/news/feed/" htmlUrl="https://www.raspberrypi.com/news/"/>
+			<outline type="rss" text="iFixit" xmlUrl="https://www.ifixit.com/News/rss" htmlUrl="https://www.ifixit.com/News"/>
+		</outline>
+		<outline text="Wissen">
+			<outline type="rss" text="Spektrum" xmlUrl="https://www.spektrum.de/alias/rss/spektrum-de-rss-feed/996406" htmlUrl="https://www.spektrum.de/"/>
+		</outline>
+	</body>
+</opml>

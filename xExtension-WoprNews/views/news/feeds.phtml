@@ -1,0 +1,47 @@
+<?php
+declare(strict_types=1);
+/** @var Minz_View $this */
+include __DIR__ . '/_head.phtml';
+$n = FreshExtension_news_Controller::$data;
+$h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES);
+$csrf = '<input type="hidden" name="_csrf" value="' . $h($n['csrf']) . '">';
+?>
+<section class="manage">
+	<h1>Meine Quellen</h1>
+	<?php if ($n['message'] !== '') { ?><p class="<?= $n['failed'] ? 'bad' : 'good' ?>" role="status"><?= $h($n['message']) ?></p><?php } ?>
+	<form method="post" action="<?= _url('news', 'add') ?>" class="add">
+		<?= $csrf ?>
+		<label>Adresse der Website oder des Feeds <input name="url" type="text" inputmode="url" required placeholder="beispiel.de" autocomplete="off"></label>
+		<label>Rubrik <select name="category">
+		<?php foreach ($n['cats'] as $id => $c) { ?><option value="<?= $id ?>"><?= $h($c['name']) ?></option><?php } ?>
+		</select></label>
+		<label>oder neue Rubrik <input name="new_category" maxlength="60" autocomplete="off"></label>
+		<button>Hinzufügen</button>
+	</form>
+	<?php foreach ($n['cats'] as $id => $c) { if (!$c['feeds']) { continue; } ?>
+	<h2><?= $h($c['name']) ?></h2>
+	<ul class="feeds">
+	<?php foreach ($c['feeds'] as $fid => $name) { ?>
+		<li><span><?= $h($name) ?></span>
+		<form method="post" action="<?= _url('news', 'move') ?>"><?= $csrf ?><input type="hidden" name="id" value="<?= $fid ?>">
+			<select name="category" aria-label="Rubrik von <?= $h($name) ?>"><?php foreach ($n['cats'] as $o => $oc) { ?><option value="<?= $o ?>"<?= $o === $id ? ' selected' : '' ?>><?= $h($oc['name']) ?></option><?php } ?></select>
+			<button>Verschieben</button></form>
+		<form method="post" action="<?= _url('news', 'remove') ?>" data-confirm="„<?= $h($name) ?>“ und die gespeicherten Artikel entfernen?"><?= $csrf ?><input type="hidden" name="id" value="<?= $fid ?>"><button>Entfernen</button></form></li>
+	<?php } ?>
+	</ul>
+	<?php }
+	if ($n['catalog']) { ?>
+	<h2>Vorschläge</h2>
+	<?php foreach ($n['catalog'] as $cat => $feeds) { ?>
+	<div class="suggest"><h3><?= $h($cat) ?></h3>
+	<?php foreach ($feeds as $name => $url) { ?>
+		<form method="post" action="<?= _url('news', 'add') ?>"><?= $csrf ?><input type="hidden" name="url" value="<?= $h($url) ?>"><input type="hidden" name="new_category" value="<?= $h($cat) ?>"><button>+ <?= $h($name) ?></button></form>
+	<?php } ?></div>
+	<?php } } ?>
+	<h2>Am Handy lesen</h2>
+	<p>In der App „Capy Reader“ ein FreshRSS-Konto anlegen: Adresse dieser Seite mit <code>/api/greader.php</code>, dein Benutzername und dein API-Passwort.
+	Das API-Passwort legst du im <a href="<?= _url('user', 'profile') ?>">Profil</a> fest.</p>
+</section>
+</main>
+</body>
+</html>

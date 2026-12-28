@@ -1,0 +1,25 @@
+# Dienst für rootless podman, erwartet das Projekt in ~/wopr-news. Einrichten: siehe README
+[Unit]
+Description=WOPR News (FreshRSS)
+After=network-online.target
+
+[Container]
+Image=docker.io/freshrss/freshrss:1.31.1
+ContainerName=wopr-news
+Environment=TZ=Europe/Berlin
+Environment=CRON_MIN=*/20
+# am besten auf einer SSD, SQLite ist auf Festplatten zäh
+Volume=%h/wopr-news/data:/var/www/FreshRSS/data
+Volume=%h/wopr-news/config/opml.xml:/var/www/FreshRSS/data/opml.xml:ro
+Volume=%h/wopr-news/config/config.custom.php:/var/www/FreshRSS/data/config.custom.php:ro
+Volume=%h/wopr-news/config/config-user.custom.php:/var/www/FreshRSS/data/config-user.custom.php:ro
+Volume=%h/wopr-news/xExtension-WoprNews:/var/www/FreshRSS/extensions/xExtension-WoprNews:ro
+# nur auf dem Server selbst erreichbar, HTTPS macht nginx davor
+PublishPort=127.0.0.1:8380:80
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

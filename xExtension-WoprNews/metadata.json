@@ -1,0 +1,8 @@
+{
+	"name": "Wopr News",
+	"author": "j-zero",
+	"description": "Nachrichtenseite mit Rubriken und gebündelten Topthemen, ohne Tracking.",
+	"version": "1.0",
+	"entrypoint": "WoprNews",
+	"type": "system"
+}
