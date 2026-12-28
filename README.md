@@ -109,3 +109,7 @@ Gegen einen Server: `NEWS_URL=https://news.example.org NEWS_PODMAN="ssh server p
 
 Bitte nur Feeds eintragen, die eine Website dafür anbietet. Meldungen und Bilder gehören den jeweiligen Anbietern. Wer die Seite
 öffentlich ins Netz stellt, sollte deren Nutzungsbedingungen prüfen.
+
+## Lizenz
+
+[AGPL-3.0](LICENSE), wie FreshRSS.
